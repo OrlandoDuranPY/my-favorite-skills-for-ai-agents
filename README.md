@@ -97,3 +97,13 @@ claude plugin install security-guidance@claude-plugins-official
 ```
 
 Esto no pasa por `skills.list` ni por `install.sh` — es una instalacion directa al agente, no cataloga en este repo. Si un plugin se vuelve parte fija del setup, documentar el comando aqui manualmente.
+
+Plugins fijos del setup:
+
+```bash
+claude plugin marketplace add JuliusBrussee/caveman
+claude plugin install caveman@caveman
+
+claude plugin marketplace add DietrichGebert/ponytail
+claude plugin install ponytail@ponytail
+```
