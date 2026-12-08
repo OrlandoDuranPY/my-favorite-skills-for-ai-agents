@@ -1,11 +1,12 @@
 {
-  "version": 1,
   "skills": {
     "review-animations": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "50f1de2394b88bb3433eca1e30da6866a4e310963d872a66af20ca77fd77f07d",
       "skillPath": "skills/review-animations/SKILL.md",
-      "computedHash": "b4e5f0f4fe3e2743c85bf7354108f48a0b9d502cb20ef5c4a9c195da91f93736"
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

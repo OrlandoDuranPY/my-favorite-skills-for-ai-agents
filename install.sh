@@ -228,10 +228,19 @@ checkbox_select() {
   done
   [[ $cursor -eq -1 ]] && return 1
 
+  # Ventana: la lista puede ser mas alta que la terminal; renderizar todo
+  # la hace scrollear y el cursor se pierde. Solo se dibujan `h` filas.
+  local top=0
   render() {
+    local h=$(( $(tput lines 2>/dev/null || echo 24) - 2 ))
+    [[ $h -lt 5 ]] && h=5
+    [[ $cursor -lt $top ]] && top=$cursor
+    [[ $cursor -ge $((top + h)) ]] && top=$((cursor - h + 1))
+    # al llegar al tope de un bloque, mostrar su header
+    [[ $cursor -eq $top && $top -gt 0 && "${mt_type[$((top - 1))]}" == "header" ]] && top=$((top - 1))
     printf '\033[2J\033[H' >&2
     local j mark prefix
-    for ((j = 0; j < n; j++)); do
+    for ((j = top; j < n && j < top + h; j++)); do
       if [[ "${mt_type[$j]}" == "header" ]]; then
         printf '%s\n' "${mt_label[$j]}" >&2
       else
@@ -240,7 +249,7 @@ checkbox_select() {
         printf '%s[%s] %s\n' "$prefix" "$mark" "${mt_label[$j]}" >&2
       fi
     done
-    printf 'Flechas: mover | Espacio: marcar | a: todas | Enter: confirmar | q: cancelar\n' >&2
+    printf 'Flechas: mover | Espacio: marcar | a: todas | Enter: confirmar | q: cancelar (%d/%d)\n' "$((cursor + 1))" "$n" >&2
   }
 
   move_cursor() {
